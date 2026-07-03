@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi người anh thương nhất đời 💕</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(214, 48, 49, 0.15);
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Các màn hình ẩn/hiện */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Icon quả tim đập bần bật */
+        .heart-icon {
+            font-size: 60px;
+            color: #d63031;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.25); }
+            40% { transform: scale(1.1); }
+            60% { transform: scale(1.25); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Hiệu ứng gõ chữ */
+        .typing-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #c0392b;
+            min-height: 60px;
+            margin-bottom: 30px;
+        }
+
+        /* Nút bấm chung */
+        .btn {
+            padding: 14px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff7675, #d63031);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(214, 48, 49, 0.4);
+        }
+
+        /* Khu vực nút bẫy */
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        #noBtn {
+            background-color: #95a5a6;
+            color: white;
+            position: absolute;
+            white-space: nowrap;
+        }
+
+        /* Hiệu ứng mưa tim */
+        .falling-heart {
+            position: absolute;
+            color: #ff7675;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nhạc nền lãng mạn (Có thể thay link nhạc khác vào src) -->
+    <iframe src="https://www.youtube.com/embed/fW408f6ZExM?autoplay=1&mute=0" allow="autoplay" style="display:none;" id="bgMusic"></iframe>
+
+    <div class="card">
+        
+        <!-- MÀN HÌNH 1: MỞ QUÀ -->
+        <div class="screen active" id="screen1">
+            <div class="heart-icon" onclick="nextScreen(2)">❤️</div>
+            <h1>Ú bòa! Có một bất ngờ ở đây...</h1>
+            <p>Anh có chuẩn bị một món quà nhỏ tự tay lập trình dành riêng cho em. Bấm vào nút bên dưới để mở nó ra nhé!</p>
+            <button class="btn btn-primary" onclick="nextScreen(2)">Mở quà ngay 🎁</button>
+        </div>
+
+        <!-- MÀN HÌNH 2: THƯ TÌNH CHẠY CHỮ -->
+        <div class="screen" id="screen2">
+            <h1>Gửi em, điều tuyệt vời nhất... ✨</h1>
+            <!-- Nơi chữ tự động chạy ra -->
+            <div class="typing-text" id="typewriter"></div>
+            <button class="btn btn-primary" id="nextToStep3Btn" style="display: none;" onclick="nextScreen(3)">Bấm tiếp đi em 🤍</button>
+        </div>
+
+        <!-- MÀN HÌNH 3: CÂU HỎI QUYẾT ĐỊNH -->
+        <div class="screen" id="screen3">
+            <h1 style="font-size: 24px;">Giờ thì trả lời thật lòng câu này nha: <br><br>Em có đồng ý làm người yêu của anh không? 🌹</h1>
+            <p>Suy nghĩ thật kỹ trước khi bấm đó nhaaa!</p>
+            <div class="action-container" id="btnContainer">
+                <button class="btn btn-primary" id="yesBtn" onclick="celebrate()">Có ạ! Chứ sao nữa ❤️</button>
+                <button class="btn" id="noBtn" onmouseover="runAway()" onclick="runAway()">Không bao giờ 😜</button>
+            </div>
+        </div>
+
+        <!-- MÀN HÌNH 4: THÀNH CÔNG -->
+        <div class="screen" id="screen4">
+            <div class="heart-icon">🥰</div>
+            <h1 style="color: #2ed573;">Yeee! Chốt đơn thành công! 🎉</h1>
+            <p style="font-size: 18px; font-weight: bold; color: #d63031;">Biết ngay là em cũng thích anh mà! Từ nay em chính thức là người yêu của anh rồi nhé. Yêu em nhiều lắmmm! 😘❤️</p>
+            <p style="font-size: 14px; color: #7f8c8d;">Chụp ảnh màn hình này gửi qua bắt đền anh đi!</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Nội dung bức thư chạy chữ ở màn hình 2 (Bạn có thể tự sửa chữ trong ngoặc kép này)
+        const loveLetter = "Gặp được em là điều may mắn nhất của anh... Từng ngày trôi qua anh lại càng thấy nhớ em nhiều hơn. Hôm nay, anh lấy hết can đảm để làm trang web này nói với em một điều quan trọng...";
+
+        function nextScreen(screenNum) {
+            // Ẩn tất cả các màn hình
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Hiện màn hình được chọn
+            document.getElementById('screen' + screenNum).classList.add('active');
+
+            // Nếu qua màn hình 2 thì kích hoạt hiệu ứng gõ chữ
+            if(screenNum === 2) {
+                startTyping();
+            }
+        }
+
+        // Logic hiệu ứng gõ chữ tự động
+        let index = 0;
+        function startTyping() {
+            const txtContainer = document.getElementById('typewriter');
+            if (index < loveLetter.length) {
+                txtContainer.innerHTML += loveLetter.charAt(index);
+                index++;
+                setTimeout(startTyping, 60); // Tốc độ gõ chữ (mili-giây)
+            } else {
+                // Gõ xong thì hiện nút để đi tiếp
+                document.getElementById('nextToStep3Btn').style.display = 'inline-block';
+            }
+        }
+
+        // Logic nút "Không" bỏ chạy
+        function runAway() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('btnContainer');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Tính toán tọa độ nhảy trong phạm vi khung
+            const x = Math.random() * (containerRect.width - noBtn.offsetWidth - 10) - (containerRect.width/2 - noBtn.offsetWidth/2);
+            const y = Math.random() * 150 - 75; // Nhảy lên nhảy xuống tự do
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Logic khi chọn "Có"
+        function celebrate() {
+            nextScreen(4);
+            // Đổi màu nền sang hồng đậm lãng mạn hơn
+            document.body.style.background = "linear-gradient(135deg, #ff9999 0%, #ff4d4d 100%)";
+            // Kích hoạt cơn mưa trái tim rơi không ngừng
+            setInterval(createHeart, 120);
+        }
+
+        // Hàm tạo trái tim rơi tự do
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
